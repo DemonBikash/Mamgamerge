@@ -1,0 +1,6 @@
+{
+  "name": "MangaBind",
+  "description": "A manga PDF viewer and merger with automatic reading progress resume and instant page jumper.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

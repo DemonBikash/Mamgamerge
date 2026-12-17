@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">MangaBind</string>
+    <string name="nav_library">Library</string>
+    <string name="nav_merge">Merge Studio</string>
+    <string name="action_open_pdf">Open PDF</string>
+    <string name="action_merge_pdfs">Merge PDFs</string>
+    <string name="action_jump_page">Jump to Page</string>
+    <string name="time_saver_title">Time Saver</string>
+</resources>
