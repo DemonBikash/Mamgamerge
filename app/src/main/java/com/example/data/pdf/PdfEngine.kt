@@ -72,6 +72,12 @@ class PdfEngine(private val context: Context) {
 
     suspend fun inspectPdfUri(uri: Uri): PendingMergePdf? = withContext(Dispatchers.IO) {
         runCatching {
+            runCatching {
+                context.contentResolver.takePersistableUriPermission(
+                    uri,
+                    Intent.FLAG_GRANT_READ_URI_PERMISSION
+                )
+            }
             var displayName = "Manga Chapter.pdf"
             var sizeBytes = 0L
             context.contentResolver.query(
@@ -202,7 +208,10 @@ class PdfEngine(private val context: Context) {
                     merger.addSource(stream)
                 }
                 onProgress(items.size, items.size, "Finalizing single PDF volume...")
-                merger.mergeDocuments(MemoryUsageSetting.setupTempFileOnly())
+                val memorySetting = MemoryUsageSetting.setupTempFileOnly().apply {
+                    tempDir = context.cacheDir
+                }
+                merger.mergeDocuments(memorySetting)
             } finally {
                 openedStreams.forEach { runCatching { it.close() } }
             }

@@ -484,7 +484,7 @@ private fun VerticalMangaReader(
                 if (size.width > 0) viewportWidthPx = size.width
             },
         verticalArrangement = Arrangement.spacedBy(6.dp),
-        contentPadding = PaddingValues(vertical = 8.dp)
+        contentPadding = PaddingValues(top = 72.dp, bottom = 88.dp)
     ) {
         items(
             count = totalPages,
@@ -644,6 +644,22 @@ private fun PdfMangaPageTile(
                         translationY = panOffset.y
                     }
             )
+            if (zoomScale > 1.05f) {
+                Surface(
+                    shape = CircleShape,
+                    color = Color(0xCC111319),
+                    contentColor = Color.White,
+                    modifier = Modifier
+                        .align(Alignment.TopEnd)
+                        .padding(10.dp)
+                ) {
+                    Text(
+                        text = String.format(java.util.Locale.US, "%.1fx • Double-tap reset", zoomScale),
+                        style = MaterialTheme.typography.labelSmall,
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
+                    )
+                }
+            }
         } else {
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
@@ -837,6 +853,33 @@ private fun PageJumperSheet(
                         .testTag("page_jumper_go_button")
                 ) {
                     Text("Jump")
+                }
+            }
+
+            if (totalPages > 1) {
+                var sliderPage by remember(currentPage) { mutableFloatStateOf(currentPage.toFloat()) }
+                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Slider(
+                        value = sliderPage,
+                        onValueChange = { value ->
+                            sliderPage = value
+                            pageInput = value.roundToInt().coerceIn(1, totalPages).toString()
+                        },
+                        valueRange = 1f..totalPages.toFloat(),
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Text("p.1", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(
+                            "Preview: p.${sliderPage.roundToInt()} / $totalPages",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                        Text("p.$totalPages", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
                 }
             }
 

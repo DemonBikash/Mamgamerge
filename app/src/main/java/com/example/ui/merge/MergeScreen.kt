@@ -432,6 +432,38 @@ fun MergeScreen(
                             }
                         }
                     }
+                } else if (state.mergedDocument == null) {
+                    item(key = "merge_empty_guide") {
+                        Surface(
+                            shape = RoundedCornerShape(18.dp),
+                            color = MaterialTheme.colorScheme.surface,
+                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Column(
+                                modifier = Modifier.padding(18.dp),
+                                verticalArrangement = Arrangement.spacedBy(12.dp)
+                            ) {
+                                Text(
+                                    text = "How Manga Binding Works",
+                                    style = MaterialTheme.typography.titleSmall,
+                                    color = MaterialTheme.colorScheme.secondary
+                                )
+                                Text(
+                                    text = "1. Pick 2 or more manga chapter PDFs from your device.",
+                                    style = MaterialTheme.typography.bodyMedium
+                                )
+                                Text(
+                                    text = "2. Arrange or Sort 1–9 so chapters appear in exact reading order.",
+                                    style = MaterialTheme.typography.bodyMedium
+                                )
+                                Text(
+                                    text = "3. Bind into one PDF — Time Saver tracks your page (e.g. 15/50) and Page Jumper lists every chapter.",
+                                    style = MaterialTheme.typography.bodyMedium
+                                )
+                            }
+                        }
+                    }
                 }
             }
         }
@@ -479,7 +511,7 @@ private fun MergeQueueItemCard(
                 contentAlignment = Alignment.Center
             ) {
                 Text(
-                    text = String.format("%02d", index + 1),
+                    text = String.format(java.util.Locale.US, "%02d", index + 1),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.primary
                 )
